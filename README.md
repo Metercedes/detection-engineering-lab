@@ -1,13 +1,9 @@
 # detection-engineering-lab
 
-15 Sigma detections for Windows, Linux and Windows authentication telemetry, with an offline
-evaluator that proves each one fires on the technique it targets and stays silent on a benign
-baseline. Rules export to Elastic Security detection rules, and a Docker Compose stack is included
-for running them against a live Elasticsearch and Kibana.
-
-The point of the repository is the validation loop. A detection that has never been tested against
-telemetry is a guess, so every rule here ships with the events it is supposed to match, the events
-it must not match, and a test that enforces both.
+Fifteen Sigma rules cover Windows, Linux and authentication telemetry. Each rule has a
+synthetic event it should match and a benign baseline it should leave unflagged. An offline
+Python evaluator runs both checks. The Elastic exporter translates the supported rule subset
+for a local Elasticsearch and Kibana lab.
 
 ```
 $ sigmatch hunt telemetry/true_positive/powershell_encoded_command.jsonl
